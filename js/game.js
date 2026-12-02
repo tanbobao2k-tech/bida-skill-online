@@ -484,8 +484,8 @@
       playType === 'online'
         ? rules.winner === myPlayerIndex
         : playType === 'ai'
-        ? rules.winner === 1
-        : true;
+          ? rules.winner === 1
+          : true;
     document.getElementById('gameover-icon').textContent = isWin ? '🏆' : '💔';
     document.getElementById('gameover-title').textContent =
       playType === 'local2p' ? `${playerNames[rules.winner]} THẮNG!` : isWin ? 'CHIẾN THẮNG!' : 'THUA CUỘC!';
@@ -586,6 +586,9 @@
     const maxX = rules.isBreakShot ? TABLE_W * 0.25 : TABLE_W - BALL_R - 2;
     if (x < BALL_R + 2 || x > maxX || y < BALL_R + 2 || y > TABLE_H - BALL_R - 2) {
       return false;
+    }
+    for (const p of POCKETS) {
+      if (Math.hypot(x - p.x, y - p.y) < p.r + BALL_R * 0.75) return false;
     }
     for (const b of physics.balls) {
       if (b.id === 0 || b.pocketed) continue;

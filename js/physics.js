@@ -96,6 +96,7 @@ class PoolPhysics {
   }
 
   step() {
+    if (!this.isMoving) return false;
     const SUBSTEPS = 8;
     const dt = 1 / SUBSTEPS;
     let anyMoving = false;
